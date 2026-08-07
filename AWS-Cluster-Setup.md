@@ -6,17 +6,17 @@
 
 ## Step 2: Setup SSH keys
 
-- The Coordinator node should be able to ssh into all other nodes. Follow instructions: [Setup SSH key](https://github.com/CASP-Systems-BU/disaggregated-streaming/wiki/Experiment-Environment-Setup#setup-ssh-key).
+- The Coordinator node should be able to ssh into all other nodes. Follow instructions: [Setup SSH key](https://github.com/CASP-Systems-BU/koala/wiki/Experiment-Environment-Setup#setup-ssh-key).
 
 - Also manually add the public key to github account so we can clone the repo.
 
 ## Step 3: Setup the Coordinator node
 
-The Coordinator node requires manual setup. Follow the instructions on the [Experiment Environment Setup](https://github.com/CASP-Systems-BU/disaggregated-streaming/wiki/Experiment-Environment-Setup) page:
-1. [Setup firewall rules](https://github.com/CASP-Systems-BU/disaggregated-streaming/wiki/Experiment-Environment-Setup#setup-firewall-rules)
-2. [Mount to local SSD](https://github.com/CASP-Systems-BU/disaggregated-streaming/wiki/Experiment-Environment-Setup#aws-mount-disk-for-m5d2xlarge) (required for ec2 instances)
-3. [Environment setup](https://github.com/CASP-Systems-BU/disaggregated-streaming/wiki/Experiment-Environment-Setup#node-setup)
-4. [Install Golang](https://github.com/CASP-Systems-BU/disaggregated-streaming/wiki/Experiment-Environment-Setup#install-go-1256)
+The Coordinator node requires manual setup. Follow the instructions on the [Experiment Environment Setup](https://github.com/CASP-Systems-BU/koala/wiki/Experiment-Environment-Setup) page:
+1. [Setup firewall rules](https://github.com/CASP-Systems-BU/koala/wiki/Experiment-Environment-Setup#setup-firewall-rules)
+2. [Mount to local SSD](https://github.com/CASP-Systems-BU/koala/wiki/Experiment-Environment-Setup#aws-mount-disk-for-m5d2xlarge) (required for ec2 instances)
+3. [Environment setup](https://github.com/CASP-Systems-BU/koala/wiki/Experiment-Environment-Setup#node-setup)
+4. [Install Golang](https://github.com/CASP-Systems-BU/koala/wiki/Experiment-Environment-Setup#install-go-1256)
 
 ## Step 4: Clone the system repo
 
@@ -25,16 +25,16 @@ The Coordinator node requires manual setup. Follow the instructions on the [Expe
 ```bash
 # Clone the git repo to under the SSD folder
 cd /home/ubuntu/ssd
-git clone git@github.com:CASP-Systems-BU/disaggregated-streaming.git
+git clone git@github.com:CASP-Systems-BU/koala.git
 ```
 
 ## Step 5: Setup all other nodes
 
-- Modify the `/home/ubuntu/ssd/disaggregated-streaming/scripts/aws/instance.txt` file to include all nodes except the Coordinator node (current node).
+- Modify the `/home/ubuntu/ssd/koala/scripts/aws/instance.txt` file to include all nodes except the Coordinator node (current node).
 
 - Automatically setup all these nodes
 ```bash
-cd /home/ubuntu/ssd/disaggregated-streaming/scripts/aws/
+cd /home/ubuntu/ssd/koala/scripts/aws/
 python3 setup_cluster.py
 ```
 
@@ -48,7 +48,7 @@ To stop the cluster, we should persist everything from SSD to EBS
 ## Step 1: Persist all other nodes except Coordinator
 
 ```bash
-cd /home/ubuntu/ssd/disaggregated-streaming/scripts/aws/
+cd /home/ubuntu/ssd/koala/scripts/aws/
 python3 persist_ssd_before_stop.py
 ```
 
@@ -96,7 +96,7 @@ sudo rsync -a /home/ubuntu/ebs/ /home/ubuntu/ssd/
 ## Step 3: Resume all other nodes
 
 ```bash
-cd /home/ubuntu/ssd/disaggregated-streaming/scripts/aws/
+cd /home/ubuntu/ssd/koala/scripts/aws/
 python3 recover_ssd_after_restart.py
 ```
 
