@@ -37,7 +37,7 @@ sudo systemctl enable ufw
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 
-# BU
+# your ip
 sudo ufw allow from <yr ip>
 # Check rules
 sudo ufw status verbose
