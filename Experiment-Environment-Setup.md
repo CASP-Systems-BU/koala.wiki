@@ -38,19 +38,7 @@ sudo ufw default deny incoming
 sudo ufw default allow outgoing
 
 # BU
-sudo ufw allow from 128.197.29.0/24
-sudo ufw allow from 128.197.28.0/24
-# Cloudlab Lan
-sudo ufw allow from 10.10.1.0/24
-# AWS Lan
-sudo ufw allow from 192.168.1.0/24
-# Lei home
-sudo ufw allow from 173.76.191.218
-sudo ufw allow from 38.42.127.128
-# Chenxu home
-sudo ufw allow from 38.42.98.142
-# Sakshi home
-sudo ufw allow from 98.216.176.72
+sudo ufw allow from <yr ip>
 # Check rules
 sudo ufw status verbose
 ```
