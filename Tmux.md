@@ -1,34 +1,14 @@
-
-
-## Config tmux default settings
-```bash
-vi ~/.tmux.conf
-```
-
-Add the following:
-```
-set -g mouse on
-set-option -g history-limit 1000000
-```
-
 Enter the tmux session
-```basg
+```bash
 tmux
 ```
 
-After you have all tmux output, write them into a log file
-```bash
-tmux capture-pane -S -; tmux save-buffer tmuxLog.log; tmux delete-buffer
-```
+## Tmux commands
 
-## Tmux command
-
-
+Detach from session:
 Ctrl B + D
 
-```bash
-tmux attach -t 
-```
+Re-attach to the session
 
 ```bash
 tmux list-session
